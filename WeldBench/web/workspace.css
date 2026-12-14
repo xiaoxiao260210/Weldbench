@@ -1,0 +1,142 @@
+/* Shared desktop sizing. Canvas/data coordinates remain independent of CSS pixels. */
+:root {
+  --text-body: 16px;
+  --text-control: 14px;
+  --text-note: 12px;
+}
+body { font-size: var(--text-body); }
+button, select, input, textarea { font-size: var(--text-control); }
+button { min-height: 36px; padding: 8px 12px; }
+select, input[type=number], input[type=search], textarea { min-height: 36px; }
+input[type=checkbox] { width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--teal); }
+.topbar { height: 64px; gap: 28px; padding: 0 24px; }
+.top-title, .local { font-size: 14px; }
+.project-switcher label, .project-switcher select, .project-switcher button { font-size: 14px; }
+.project-switcher select { max-width: 360px; }
+.status { font-size: 13px; }
+main, #portal { max-width: none; margin: 0; padding: 18px 20px; }
+.project-layout { grid-template-columns: 176px minmax(0, 1fr); min-height: calc(100dvh - 64px); }
+.project-layout nav { padding: 20px 14px; }
+.project-layout nav button { font-size: 15px; min-height: 42px; margin-bottom: 10px; }
+.project-layout nav strong { font-size: 15px; margin: 20px 0; }
+.project-layout nav p { font-size: 13px; }
+.note, .subtle, .project-card small, .manager-item small { font-size: 13px; }
+.folder-heading, .folder-heading button, .folder-item strong { font-size: 14px; }
+.folder-item small { font-size: 12px; }
+form label, #evaluation-page>label, table, .assessment-filters label { font-size: 14px; }
+.seam, .heat button, .legend { font-size: 13px; }
+.padded h2 { font-size: 19px; }
+
+/* The editor fills the available window, with a bounded configuration column. */
+#portal:has(#editor-page:not([hidden])) {
+  height: calc(100dvh - 64px);
+  min-height: 700px;
+  overflow: hidden;
+}
+#editor-page:not([hidden]) { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+#editor-page>.page-heading { min-height: 40px; margin-bottom: 12px; flex-shrink: 0; }
+#editor-page>.page-heading h1 { font-size: 26px; }
+.editor-heading-actions { gap: 10px; }
+.editor-heading-actions .root-toolbar>button { font-size: 14px; }
+#editor-page .editor-heading-actions .seam-picker>summary { min-height: 38px; padding: 8px 12px; font-size: 14px; }
+.editor-heading-actions .seam-picker strong { font-size: 14px; }
+.editor-grid { flex: 1; min-height: 0; }
+#editor-page .editor-grid>.panel { height: 100%; margin: 0; padding: 16px; }
+.seam-editor-layout { height: 100%; grid-template-columns: minmax(0, 1fr) clamp(360px, 23vw, 420px); gap: 18px; }
+.seam-visual { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.reference-viewers { flex: 1; min-height: 0; gap: 16px; }
+.reference-pane { position: relative; min-height: 0; display: flex; flex-direction: column; padding-bottom: 36px; }
+.reference-pane>.viewer-title { height: 36px; min-height: 36px; flex-shrink: 0; gap: 8px; margin-bottom: 8px; }
+.reference-pane h3 { font-size: 16px; }
+.viewer-options { gap: 8px; }
+.surface-display { font-size: 14px; min-height: 36px; padding: 6px 8px; max-width: 160px; }
+.image-layer-select { max-width: 190px; }
+.ratio-select { max-width: 155px; }
+.viewport-link { font-size: 13px; gap: 5px; }
+.viewport-link input { width: 16px; height: 16px; }
+.reference-pane .roi-toolbar { height: 40px; min-height: 40px; flex-shrink: 0; flex-wrap: nowrap; gap: 6px; margin-bottom: 10px; align-content: center; }
+.roi-toolbar button { font-size: 14px; min-height: 36px; padding: 6px 9px; white-space: nowrap; }
+.roi-toolbar>div { gap: 5px; }
+.roi-toolbar .root-toolbar { position: relative; display: inline-flex; margin: 0; padding: 0; border: 0; background: none; flex-wrap: nowrap; }
+.roi-toolbar #root-edit-tools { position: absolute; top: calc(100% + 8px); right: 0; left: auto; z-index: 35; width: 300px; padding: 12px; background: white; border: 1px solid #d9e4e9; border-radius: 6px; box-shadow: 0 8px 24px #18364c26; }
+.roi-toolbar #root-state { flex-basis: 100%; margin: 5px 0 0; font-size: 12px; }
+#preview-zoom { font-size: 13px; min-width: 46px; }
+.seam-editor-layout #preview-viewport, .reference-cloud { flex: 1; height: auto; min-height: 260px; max-height: none; }
+#reference-status { position: absolute; bottom: 0; left: 0; right: 0; margin: 0; font-size: 12px; line-height: 17px; max-height: 34px; overflow: auto; }
+#reference-height-legend { position: absolute; bottom: 42px; left: 10px; right: 10px; z-index: 2; background: #ffffffed; padding: 8px; border-radius: 5px; }
+.roi-help { font-size: 12px; gap: 12px; min-height: 36px; flex-shrink: 0; margin: 6px 0 0; }
+.roi-inline-controls { display: flex; align-items: center; gap: 14px; margin-left: auto; flex-wrap: wrap; }
+.roi-inline-controls label { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: #577387; font-size: 13px; }
+.roi-inline-controls input[type=range] { width: 110px; margin: 0; }
+.roi-help summary, .roi-help p, .roi-help .section-controls, .section-controls input, .section-controls button { font-size: 12px; }
+.section-controls input, .section-controls button { min-height: 32px; }
+#preview-note { flex-shrink: 0; font-size: 12px!important; margin: 4px 0 0; }
+.image-layer-note, .height-legend, .height-legend small, .overlay-controls { font-size: 12px; }
+.overlay-popover { width: 250px; }
+.overlay-popover label { font-size: 14px; }
+.overlay-popover small { font-size: 12px; }
+
+/* Only settings scroll; save actions stay visible beside the images. */
+#seam-form { height: 100%; max-height: none; min-height: 0; }
+#config-scroll { flex: 1; }
+.config-section { padding: 12px; margin-bottom: 10px; }
+.config-section>summary, .advanced-section>summary { min-height: 26px; font-size: 14px; }
+.config-heading h3 { font-size: 15px!important; }
+.config-badge, .compact-summary, #crop-summary, #note-summary { font-size: 12px; }
+.config-badge { padding: 3px 6px; }
+.config-section .fields label { font-size: 13px; margin: 6px 0; line-height: 1.5; }
+.config-section .fields input, .config-section .fields select { font-size: 15px; min-height: 38px; padding: 8px; }
+.monitor-section #fields { gap: 10px; }
+.monitor-section #fields label>span { display: block; min-height: 39px; }
+.crop-settings>summary, .confirmation-section .check, .confirmation-section details summary { font-size: 13px; }
+.confirmation-section .confirmation-state { grid-template-columns: 80px minmax(0, 1fr); font-size: 14px; }
+.confirmation-state select, #reason { font-size: 14px; }
+.config-note { font-size: 12px!important; }
+.source-facts, .source-details summary { font-size: 13px; }
+.source-facts { grid-template-columns: 100px minmax(0, 1fr); }
+#config-footer .action-row button { min-height: 42px; font-size: 14px; }
+#config-footer .save-scope { font-size: 12px!important; }
+
+/* Review and project pages share the same readable control sizes. */
+.shell { grid-template-columns: 228px minmax(0, 1fr); }
+.panel h2 { font-size: 16px; }
+.panel h2>span, .eyebrow { font-size: 12px; }
+.panel-head { min-height: 56px; height: auto; padding: 10px 14px; flex-wrap: wrap; }
+.panel-head select, .view-buttons button, .image-tools, .image-tools button, .image-caption, .image-caption small { font-size: 13px; }
+.view-buttons { align-items: center; flex-wrap: wrap; gap: 6px; }
+.image-legend, .image-legend small, .chart-legend, .chart-legend small, .colorbar, .colorbar small, .texture-caption { font-size: 12px; }
+.stat>span, .stat small, .controls label, .controls select, .diagnostics, .diagnostics .expand { font-size: 13px; }
+.stat strong { font-size: 30px; }
+.field-label, #run, .source-tag, .job-heading, .job-heading span, #job-filter, .job, aside>strong { font-size: 14px; }
+.position-bar, #position-label, #source-row, #row-number, .workspace-footer { font-size: 13px; }
+
+@media (max-width: 1550px) and (min-width: 1201px) {
+  .reference-pane .roi-toolbar { height: 78px; min-height: 78px; align-content: start; flex-wrap: wrap; }
+}
+@media (max-width: 1400px) and (min-width: 1201px) {
+  .reference-pane>.viewer-title { height: 68px; min-height: 68px; align-content: start; flex-wrap: wrap; }
+  .reference-pane .roi-toolbar { height: 78px; min-height: 78px; align-content: start; flex-wrap: wrap; }
+  .viewer-options { margin-left: auto; }
+}
+@media (max-width: 1200px) {
+  .project-layout { grid-template-columns: 160px minmax(0, 1fr); }
+  #portal:has(#editor-page:not([hidden])) { height: auto; min-height: 0; overflow: visible; }
+  #editor-page:not([hidden]), #editor-page .editor-grid>.panel, .seam-editor-layout, .seam-visual { height: auto; }
+  .seam-editor-layout { grid-template-columns: minmax(0, 1fr); }
+  .reference-viewers { height: 670px; flex: none; }
+  .reference-pane>.viewer-title { height: 72px; min-height: 72px; flex-wrap: wrap; align-content: start; }
+  .reference-pane .roi-toolbar { height: 82px; min-height: 82px; flex-wrap: wrap; align-content: start; }
+  #seam-form { height: auto; max-height: none; }
+  #config-scroll { overflow: visible; }
+  .view-grid, .chart-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .topbar { height: auto; min-height: 64px; padding: 12px; }
+  .project-layout, .shell { display: block; }
+  main, #portal { padding: 14px; }
+  .reference-viewers { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .reference-pane { min-height: 580px; }
+  .reference-pane>.viewer-title { height: 72px; }
+  .reference-pane .roi-toolbar { height: 82px; }
+  .editor-heading-actions { flex-wrap: wrap; }
+}

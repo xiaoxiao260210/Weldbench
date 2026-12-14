@@ -1,0 +1,10 @@
+{
+  "name": "weldbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WeldBench local weld comparison workbench",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
