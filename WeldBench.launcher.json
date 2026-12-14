@@ -1,0 +1,6 @@
+{
+  "port": 8766,
+  "dataRoot": "D:\\WeldData",
+  "reference": "MMA_BVE_130_R1_Q",
+  "autoReload": true
+}

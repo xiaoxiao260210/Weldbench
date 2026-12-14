@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WeldBench · 焊接工艺变化分析</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/workspace.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23008d84'/%3E%3Ctext x='6' y='29' fill='white' font-family='sans-serif' font-size='28'%3EW%3C/text%3E%3C/svg%3E">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="WeldBench 首页"><span class="brand-icon">W</span>Weld<span>Bench</span><sup>LAB</sup></a>
+  <div class="top-title">焊接工艺变化分析 <span>/</span> 基准比对工作台</div>
+  <div class="local"><i></i>本地数据 · 只读</div>
+</header>
+<div class="shell">
+<aside>
+  <div class="eyebrow">REFERENCE / 固定基准</div>
+  <strong id="reference-name">MMA_BVE_130_R1_Q</strong>
+  <div class="source-tag">原始 TIFF + 标准根线</div>
+  <img class="part-image" src="/api/task-image" alt="基准工件总览">
+  <label class="field-label" for="run">现场实测记录</label>
+  <select id="run" aria-label="现场实测记录"></select>
+  <div id="run-time" class="subtle"></div>
+  <div class="job-heading"><label for="job-filter">扫描任务</label><span id="job-count">—</span></div>
+  <input id="job-filter" type="search" placeholder="查找 Job，例如 18" aria-label="筛选 Job">
+  <div id="job-list" class="job-list" aria-label="Job 列表"></div>
+  <div class="aside-footer"><span class="root-dot"></span>以标准根线定位分析区域<br><small>Three.js / Open3D / OpenCV</small></div>
+</aside>
+<main>
+  <div class="page-heading"><div><div class="eyebrow">COMPARISON WORKSPACE</div><h1><span id="job-title">Job_18</span><small>基准与实测</small></h1></div><span id="status" class="status">正在读取数据…</span></div>
+  <div class="controls">
+    <div><label for="align">对齐方式</label><select id="align"><option value="icp">图像粗配准 → 刚体 ICP</option><option value="image">仅图像刚体配准</option><option value="raw">未配准 / 采集坐标</option></select></div>
+    <details class="settings"><summary>根线与 ROI 设置 <span>⌄</span></summary><div class="settings-popover">
+      <p>距离以根线为零点，单位 mm；左右母材使用对称区间。</p>
+      <label>焊缝区域 ±<input id="weld" type="number" value="3" min="0.1" step="0.5"></label>
+      <label>母材内距<input id="inner" type="number" value="5" min="0.2" step="0.5"></label>
+      <label>母材外距<input id="outer" type="number" value="10" max="40" step="0.5"></label>
+      <label>TIFF 第 0 行对应根线行<input id="root-start" type="number" value="0" min="0" step="1"></label>
+      <label>TIFF 数值零偏<select id="offset"><option value="32768">32768（待核实）</option><option value="0">0（无零偏）</option></select></label>
+      <button id="apply" class="primary">应用并重新分析</button>
+    </div></details>
+    <span id="shape-info" class="subtle"></span>
+  </div>
+  <details id="diagnostics" class="diagnostics"><summary><span class="warning-dot"></span><span id="diagnostic-summary">正在检查坐标对应与配准质量</span><span class="expand">查看详情 ⌄</span></summary><div><ul id="notes"></ul><p id="registration-info"></p><p id="transform-info"></p></div></details>
+  <div id="error" class="error" role="alert" hidden></div>
+  <section id="workspace" aria-busy="true">
+    <div class="stat-grid">
+      <article class="stat"><span>焊缝 ROI · |高度差| P95</span><strong id="weld-stat">—</strong><small id="weld-before">配准前 —</small></article>
+      <article class="stat"><span>左侧母材 · |高度差| P95</span><strong id="left-stat">—</strong><small id="left-before">配准前 —</small></article>
+      <article class="stat"><span>右侧母材 · |高度差| P95</span><strong id="right-stat">—</strong><small id="right-before">配准前 —</small></article>
+      <article class="stat"><span>参考表面有效重叠</span><strong id="overlap-stat">—</strong><small>几何覆盖，不代表匹配正确率</small></article>
+    </div>
+    <div class="view-grid">
+      <article class="panel image-panel"><div class="panel-head"><h2><span>01</span>二维图像</h2><select id="comparison-image-layer" class="surface-display image-layer-select" aria-label="复核二维图像视图"></select><span class="subtle">点击定位截面</span></div>
+        <div class="image-tools"><button id="image-fit">适应窗口</button><span><span id="comparison-layer-note">滚轮缩放 · 拖动平移 · 点击定位；像素等比例</span></span></div><div class="comparison-images"><div class="image-stack"><div class="image-caption"><span class="legend-dot reference"></span>标准基准 <small id="reference-type">原始样本</small></div><canvas id="reference-image" aria-label="基准二维强度图" role="img"></canvas>
+        </div><div class="image-stack"><div class="image-caption"><span class="legend-dot current"></span>现场实测 <small>投影至基准坐标</small></div><canvas id="current-image" aria-label="实测二维强度图" role="img"></canvas>
+        </div></div><details><summary style="padding:12px 16px">查看完整实测原图（像素等比例，未裁切）</summary><canvas id="original-image" aria-label="完整实测原图"></canvas><p style="padding:0 16px" class="subtle">上方对比图仅显示基准范围；本图显示全部实测扫描。</p></details><div class="image-legend"><span><i class="line-root"></i>标准根线</span><span><i class="line-weld"></i>焊缝 ROI</span><span><i class="line-plate"></i>母材 ROI</span><small>纵向：扫描位置 ↓</small></div>
+      </article>
+      <article class="panel cloud-panel"><div class="panel-head"><h2><span>02</span>三维形貌与偏差</h2><div class="view-buttons"><details class="overlay-controls"><summary>ROI 显示</summary><div class="overlay-popover"><label><input id="comparison-roi-visible" type="checkbox" checked>显示 ROI</label><label>不透明度<input id="comparison-roi-opacity" type="range" min="0" max="100" value="100" aria-label="复核ROI不透明度"></label><small>只改变显示，分析区域不变</small></div></details><label class="viewport-link"><input id="cloud-viewport-link" type="checkbox" checked disabled>视野联动</label><select id="cloud-ratio" class="surface-display ratio-select" aria-label="复核三维显示比例" title="只改变显示，测量和分析保持原毫米坐标" disabled><option value="image">图像对照比例</option><option value="physical">真实比例</option></select><select id="cloud-display" class="surface-display" aria-label="复核三维着色" disabled><option value="deviation">高度偏差</option><option value="texture">同步二维图像</option><option value="height">高度伪彩色</option></select><button id="cloud-toggle" title="切换叠加和仅实测">叠加</button><button id="reset-view" title="重置三维视角">重置视角</button></div></div>
+        <div id="scene" aria-label="Three.js 三维点云" role="img"><div id="scene-hint">拖动旋转 · 滚轮缩放 · 右键平移；图像对照比例下与二维联动</div></div>
+        <div class="colorbar" id="cloud-color-legend"><span>−1 mm</span><i></i><span>+1 mm</span><small>实测 − 基准 Z 高度 · 超范围颜色饱和</small></div><div id="cloud-height-legend" class="height-legend" hidden></div><div id="cloud-texture-legend" class="texture-caption" hidden>二维强度纹理（实测已投影到基准坐标）· 颜色不代表高度偏差</div>
+      </article>
+    </div>
+    <div class="position-bar"><div class="position-icon">⊕</div><label for="scan-row">联动截面</label><input id="scan-row" type="range" min="0" max="349" value="175"><input id="row-number" aria-label="截面行号" type="number" value="175" min="0"><span id="position-label">— mm</span><small id="source-row">实测行 —</small></div>
+    <div class="chart-grid">
+      <article class="panel"><div class="panel-head"><h2><span>03</span>同位置截面对比</h2><span class="subtle">Z 高度 / mm</span></div><canvas id="section-chart" class="chart" aria-label="截面曲线" role="img"></canvas><div class="chart-legend"><span><i style="background:#64748b"></i>参考均值（单样本为原型面）</span><span><i style="background:#089c91"></i>实测</span><small>X 横向坐标 / mm · 浅蓝曲线：参考5%–95%区间；阴影：母材ROI</small></div></article>
+      <article class="panel"><div class="panel-head"><h2><span>04</span>沿根线的测量曲线</h2><select id="metric" aria-label="测量曲线指标"><option value="deviation">母材 / 焊缝高度偏差</option><option value="crown">相对两侧母材的凸起变化</option></select></div><canvas id="trend-chart" class="chart" aria-label="沿根线测量曲线，点击定位" role="img"></canvas><div id="trend-legend" class="chart-legend"></div></article>
+    </div>
+    <footer class="workspace-footer"><span id="data-source">数据来源 —</span><span>潜在变化分析 · 不作自动合格判定</span></footer>
+  </section>
+</main>
+</div>
+<script type="module" src="/app.js"></script>
+<script type="module" src="/dev-reload.js"></script></body></html>

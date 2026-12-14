@@ -1,0 +1,402 @@
+{
+  "project": "WeldBench",
+  "snapshot_date": "2026-11-10",
+  "package_type": "source-handoff",
+  "root_directory": "WeldBench",
+  "file_count_excluding_manifest": 75,
+  "verification": {
+    "python_syntax_files": 24,
+    "javascript_syntax_files": 31,
+    "node_tests_passed": 42,
+    "full_python_or_industrial_acceptance_rerun": false
+  },
+  "excluded": [
+    "raw scan data",
+    "projects/",
+    ".venv/",
+    "node_modules/",
+    ".desktop-profile/",
+    "artifacts/",
+    "exports/",
+    ".git/",
+    "compiled EXE",
+    "bytecode"
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 70,
+      "sha256": "db0b496b80a5a30adb4570eac68189496d6e5bb69118d5c30263ef27201bf9c6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 25642,
+      "sha256": "612fb6da6effd62ecdd7f725c18ad5128debc9ed161934619ae2ad2d75e9dadb"
+    },
+    {
+      "path": "WeldBench.launcher.json",
+      "bytes": 106,
+      "sha256": "17171d939b4b1d924dcffbaf37290f3357d8d09e6fc475378a88aa5fa8003d0e"
+    },
+    {
+      "path": "build-exe.ps1",
+      "bytes": 601,
+      "sha256": "e984301687ab23fd715957c961a3ba41c9d4e44b66743b2d3961977c340684a8"
+    },
+    {
+      "path": "docs/CONTRACTS.md",
+      "bytes": 30037,
+      "sha256": "ae4480c1e24a479e22c0ad5f9d5f9a481f9340a28baebfcb7493e707e2622830"
+    },
+    {
+      "path": "docs/TASKS.md",
+      "bytes": 24187,
+      "sha256": "25c83bde6503e8234a0160034e7ee0bff726bf225636f0a17694bccca65febb3"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "bytes": 53558,
+      "sha256": "3ae6e33572dc3b831479097f00a99227f43bfe7aa7fd2210be3b2699dc5d5ce8"
+    },
+    {
+      "path": "launcher/Program.cs",
+      "bytes": 1187,
+      "sha256": "33921f8f250ea4f5b228c91b5c2a86d285e88cee0afdc634922409e02731c2af"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 519,
+      "sha256": "64e7988cca24139e43af98f12e6184884d4cc3038a68d69b630653d78636dab9"
+    },
+    {
+      "path": "package.json",
+      "bytes": 197,
+      "sha256": "8491e8b38b186bfbe139b321fd29aa9e926aee715375860b5cea44253142e945"
+    },
+    {
+      "path": "requirements-desktop.txt",
+      "bytes": 54,
+      "sha256": "b494835c3b58082e26c0bb0e40b08d9a0f4cf7f92721fde4064d57ea718b173a"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "bytes": 37,
+      "sha256": "60464bd8926467463b2c605e14ab89fd4dbbe10e25aca7d394e4da93c5e473bc"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 96,
+      "sha256": "9e516837668dfbc278d642a39563aeced052d3f833fc6d00b9a811169c385df9"
+    },
+    {
+      "path": "start.ps1",
+      "bytes": 640,
+      "sha256": "52e27ad795030cf143b6301e77b72448191688254ca71ad82b82443b879637b0"
+    },
+    {
+      "path": "tests/assessment.test.mjs",
+      "bytes": 1282,
+      "sha256": "bb0b80773a6668d080935ab82080dafab03943015030fcbd2de3c2808c3f525c"
+    },
+    {
+      "path": "tests/config-fields.test.mjs",
+      "bytes": 1323,
+      "sha256": "699d410b40e4b6d754fb58d69c99accd174002e8976c8adaf5c4fba71d7c4dcf"
+    },
+    {
+      "path": "tests/fit-camera.test.mjs",
+      "bytes": 1765,
+      "sha256": "52327a065aabcd08299d08096c3a01f0359809601e613a0c1d6d2be61bd36f44"
+    },
+    {
+      "path": "tests/height-color.test.mjs",
+      "bytes": 1918,
+      "sha256": "46b27f01e32e183371c59e7b15eb1c3c537b2e4795553f9c75f9df8b39b9fdd1"
+    },
+    {
+      "path": "tests/image-layers.test.mjs",
+      "bytes": 707,
+      "sha256": "b4659b498474c19004d6f0e0a150a431eae9a0261e511e1e14da59eaaafa0004"
+    },
+    {
+      "path": "tests/image-layout.test.mjs",
+      "bytes": 1071,
+      "sha256": "5c942b41e64023dd0b41c071ab63bda8389d35e8efac66f0068187728c0e2c29"
+    },
+    {
+      "path": "tests/monitor-regions.test.mjs",
+      "bytes": 2739,
+      "sha256": "10db78612b7e65c4efaeef886fa8f39008207afc3603cb9c7bae6d1a909cedce"
+    },
+    {
+      "path": "tests/roi-editor.test.mjs",
+      "bytes": 2344,
+      "sha256": "a2cd99cb7b94a2dec1b0f59f15d5a37caad68be2e9ec46fba993cdadf01c4204"
+    },
+    {
+      "path": "tests/root-edit.test.mjs",
+      "bytes": 1795,
+      "sha256": "b7904dc18d4e8af181d0986b434c327140f490987e4a728386705feb731445a7"
+    },
+    {
+      "path": "tests/section-marker.test.mjs",
+      "bytes": 2496,
+      "sha256": "10368f13fd74ab6c81a49f94c3b3be5d53d66759c3e5139d79a26e27e69ef2af"
+    },
+    {
+      "path": "tests/smoke_http.py",
+      "bytes": 1457,
+      "sha256": "f8bef84965591d12674a77710bdf82a98582aafd8527e450942321f4d2cd3df7"
+    },
+    {
+      "path": "tests/surface-texture.test.mjs",
+      "bytes": 5021,
+      "sha256": "400a9783cee5ffee42a57a5be4c1442f7be989af3a2de6af69bfb090fcb75d02"
+    },
+    {
+      "path": "tests/survey_data.py",
+      "bytes": 2074,
+      "sha256": "bf51b95e8b57fd91979897131f01c36d27ae63be0b9dd6299a05bfbf2a26fe77"
+    },
+    {
+      "path": "tests/test_analysis.py",
+      "bytes": 6050,
+      "sha256": "9d397ae0088114377284e57f75223e8706a410ae6eb174341b770adf10d617c0"
+    },
+    {
+      "path": "tests/test_continuous_range.py",
+      "bytes": 2228,
+      "sha256": "7f00167f2eb7dbe25b515df772768b4d203dfa44fd88ab480094a6351f2d5a5b"
+    },
+    {
+      "path": "tests/test_dev_runtime.py",
+      "bytes": 2827,
+      "sha256": "c71c7eb1caeee87c5c85d3008a9cae59ec2c923ffaeb9df188063fed97423904"
+    },
+    {
+      "path": "tests/test_folder_picker.py",
+      "bytes": 1783,
+      "sha256": "1fae1252ed25adaa95be933e82945d58f23193c1de6939616ad3cc38e35ad41f"
+    },
+    {
+      "path": "tests/test_image_layers.py",
+      "bytes": 3687,
+      "sha256": "722d0d57e2888f788fae226474ebe87493db55098b227bdca42980213533ec58"
+    },
+    {
+      "path": "tests/test_projects.py",
+      "bytes": 10637,
+      "sha256": "16c81c6771b930b8b1b5e39ac37ef02304615ff7cf7734deae63ec8df4c2a3cc"
+    },
+    {
+      "path": "tests/test_reference_batch.py",
+      "bytes": 2318,
+      "sha256": "9991eadfdc0f6f3360a44932a64a0d23696ceb3e8c1c50452214063032261363"
+    },
+    {
+      "path": "tests/test_rootline.py",
+      "bytes": 1082,
+      "sha256": "93d79e9de1ab841bf8bd272bb4f8291e324081c1b9602659b4f6f6935f16c3e8"
+    },
+    {
+      "path": "tests/view-orientation.test.mjs",
+      "bytes": 5687,
+      "sha256": "f248f76b00e2449688c024495b4ced7f4c09f393af2d771aed5481c481180631"
+    },
+    {
+      "path": "tests/viewport-link.test.mjs",
+      "bytes": 3446,
+      "sha256": "d165a7bf63c6d142aab1865acc6e93ffcdc324ad58e6b41b70dd0d76e174ac98"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 23026,
+      "sha256": "bb509075303577f4285cc091ea08785bf614557cd6d7be0aa72fd6778ff3ba0b"
+    },
+    {
+      "path": "web/assessment.js",
+      "bytes": 1290,
+      "sha256": "20347fabac18d446fac77939a0c05dfea1b1e4d069e420fd0392ed7c483da55a"
+    },
+    {
+      "path": "web/charts.js",
+      "bytes": 2557,
+      "sha256": "b7905152c5ee5073af596a49ba01625fa4e551fae8271cdcc2e3c73a674b57ca"
+    },
+    {
+      "path": "web/config-fields.js",
+      "bytes": 1422,
+      "sha256": "845012a4db7a8c4403b59672e2979c4e87cf13d645942f5d8ef78cfdbd59c5bc"
+    },
+    {
+      "path": "web/detail.html",
+      "bytes": 9672,
+      "sha256": "3a5544475b764c6fb43301dfd0bffa9ce448bf8debfd6cca43d005ca5d3bfa03"
+    },
+    {
+      "path": "web/dev-reload.js",
+      "bytes": 1451,
+      "sha256": "53a5649127b56f6c3f79d400036c1eaec5e7b872f875221affe5f25093cdf917"
+    },
+    {
+      "path": "web/fit-camera.js",
+      "bytes": 1226,
+      "sha256": "0618a08d2fedcc83cd3a56092104ce2b1e9ec741a361d9a1aca6f77672637789"
+    },
+    {
+      "path": "web/height-color.js",
+      "bytes": 2220,
+      "sha256": "9ba7202f21be34ba72b34ab7fca7d0bbb05485e15e0023aa3fa3a3b35e1b74a3"
+    },
+    {
+      "path": "web/image-layers.js",
+      "bytes": 1852,
+      "sha256": "4575f11405be3414b8f8462690a481b65ca7109825a816e2f187eb7720f32cf0"
+    },
+    {
+      "path": "web/image-layout.js",
+      "bytes": 575,
+      "sha256": "b65f2b25fc3fd45f53823a734b170b40677c07e7cc00907d52ae531f3db3d08b"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 14452,
+      "sha256": "246472f43bb137c619f85bb4bf522098ee39694e670c7de8a6c5265f3f9db396"
+    },
+    {
+      "path": "web/monitor-regions.js",
+      "bytes": 2890,
+      "sha256": "53d28c4aaf82b1b2e5048481f43e6bc7e113dc8fd6e73f9b6fb61621b05538c2"
+    },
+    {
+      "path": "web/projects.css",
+      "bytes": 23537,
+      "sha256": "36234e8d28bf5de566b84aebf10b28ce971c7a5e1b130451859e49f216bd1d2d"
+    },
+    {
+      "path": "web/projects.js",
+      "bytes": 38202,
+      "sha256": "72f0d57b087deaf6132cb8b91c4d12b5af24abe20cfeaf5b1b5decc94c19b2ac"
+    },
+    {
+      "path": "web/reference-view.js",
+      "bytes": 16513,
+      "sha256": "4fc235a8662f0265f89f3b0805ed6a98dde3afc89e6c8c286811d9ea76162f4d"
+    },
+    {
+      "path": "web/roi-editor.js",
+      "bytes": 14039,
+      "sha256": "f668ae3ab2b24b3367dc95ae16809d33c403b6b8d4beb1a853741ba5fdb8e2fd"
+    },
+    {
+      "path": "web/scene.js",
+      "bytes": 10771,
+      "sha256": "70f7680c068440ce6854e600df7c238055b034a853e546b6e92300d0782b3eaa"
+    },
+    {
+      "path": "web/section-marker.js",
+      "bytes": 1813,
+      "sha256": "2d0d126680f658b48f153b6daf1bfb3ed1ca4bb873ec614d95435df108c4ad32"
+    },
+    {
+      "path": "web/style.css",
+      "bytes": 13327,
+      "sha256": "91eb48b4b45dd9b14e649887814d82f5788005cee5868fd348363599d0b07708"
+    },
+    {
+      "path": "web/surface-texture.js",
+      "bytes": 3720,
+      "sha256": "865e6af6821df4abe60e6f0fa3f666b86291be3593816484d11a79b40c2c160c"
+    },
+    {
+      "path": "web/view-orientation.js",
+      "bytes": 694,
+      "sha256": "8f021c4148b94d2b227a6e0289b4e25e0c8e565f792669a32ed0413845f9e2b5"
+    },
+    {
+      "path": "web/viewport-link.js",
+      "bytes": 3828,
+      "sha256": "f3b6d7596dea476fff23e6f60a3dde317781f1ef814b4ee79899137c5305c301"
+    },
+    {
+      "path": "web/workspace.css",
+      "bytes": 9398,
+      "sha256": "124291316e72ced2e9495f1dce5d6273da3a70f163f947692a63c135d05b9ec1"
+    },
+    {
+      "path": "weldbench/__init__.py",
+      "bytes": 51,
+      "sha256": "349dbb471d7688b688777c56bb4fff5d3601b47f5bbc61c2903e00ab51dc7b39"
+    },
+    {
+      "path": "weldbench/analysis.py",
+      "bytes": 11831,
+      "sha256": "0d2f3ad1b5939841a3aa162d193da904642c14828b114f0eb4f102ecc8ce286b"
+    },
+    {
+      "path": "weldbench/data.py",
+      "bytes": 6634,
+      "sha256": "936fbe3b6078438e28efc9b85054419140539a72c3b32c52f8b7c9314ba6e3df"
+    },
+    {
+      "path": "weldbench/dev_runtime.py",
+      "bytes": 1862,
+      "sha256": "abf45b49f0c0abcf21d1239976f3e911ea516782c74dbe0933d9764e6f98d1e2"
+    },
+    {
+      "path": "weldbench/devhost.py",
+      "bytes": 9437,
+      "sha256": "32e3b8385cd7d32debd796944c3e0a93cccbaccc529f5d24c851ed7f7032d892"
+    },
+    {
+      "path": "weldbench/folder_picker.py",
+      "bytes": 1732,
+      "sha256": "e8ed6b616ab4e8f85852a862269d37c6208bc2e430e2a79855fae4b9e7d59298"
+    },
+    {
+      "path": "weldbench/image_layers.py",
+      "bytes": 5141,
+      "sha256": "120f8e4f09522707d226555a221178b9269127eaf9e81ebcf88913a6f0e08a63"
+    },
+    {
+      "path": "weldbench/projects.py",
+      "bytes": 17643,
+      "sha256": "a5b96df1b96b82a3071dcd621959e83828095fc4df21a96b3381bd0f833d559c"
+    },
+    {
+      "path": "weldbench/reference_batch.py",
+      "bytes": 4777,
+      "sha256": "770793d4c119f052b02e71ceaf7a598b068e4ad400617d3a356b84fd66fdbf74"
+    },
+    {
+      "path": "weldbench/registration.py",
+      "bytes": 5958,
+      "sha256": "786ca9ccdc0fd18d220077eb4f9d0be4cab65001dcfce4d021265186201711fb"
+    },
+    {
+      "path": "weldbench/report.py",
+      "bytes": 7621,
+      "sha256": "72a974885ff1d012722a6607beddd5b7d5fdb12c9e057e892e4d6ca4277e896e"
+    },
+    {
+      "path": "weldbench/rootline.py",
+      "bytes": 1306,
+      "sha256": "15a6345bc63ad44304041b483ef785a6ee32e5b4d8f49fbfef843168332c0ab4"
+    },
+    {
+      "path": "weldbench/server.py",
+      "bytes": 9516,
+      "sha256": "3fb386bd572e183f68c7e5e6f16867ef210d999e4772edd058a64292d4188662"
+    },
+    {
+      "path": "weldbench/windows_folders.py",
+      "bytes": 3158,
+      "sha256": "7df7924ffe43bf1a8e938c553864841731b57782614d50f707a460883b8b41e8"
+    },
+    {
+      "path": "开发交接说明.md",
+      "bytes": 13975,
+      "sha256": "4dc3c7b3bc4bdd1aae280f1c3761f40905051da139fde0e7db4f3ee5d698b4b1"
+    }
+  ]
+}
